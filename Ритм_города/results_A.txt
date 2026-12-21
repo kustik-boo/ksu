@@ -1,0 +1,113 @@
+test_idempotent_exact_retry (__main__.ContractTests.test_idempotent_exact_retry) ... FAIL
+test_initial_fixture (__main__.ContractTests.test_initial_fixture) ... ok
+test_original_receipt_after_later_operation (__main__.ContractTests.test_original_receipt_after_later_operation) ... FAIL
+test_rejection_preserves_all_state_and_key_is_available (__main__.ContractTests.test_rejection_preserves_all_state_and_key_is_available) ... FAIL
+test_stale_version_rejected (__main__.ContractTests.test_stale_version_rejected) ... ok
+test_touching_intervals_is_allowed (__main__.ContractTests.test_touching_intervals_is_allowed) ... ok
+test_unknown (__main__.ContractTests.test_unknown) ... ok
+
+======================================================================
+FAIL: test_idempotent_exact_retry (__main__.ContractTests.test_idempotent_exact_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/rhythm_city_solution/tests_student.py", line 42, in test_idempotent_exact_retry
+    self.assertEqual(retry, first, "R7: exact retry must return original receipt")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (200,[59 chars]start': 1070, 'duration': 40, 'status': 'draft', 'version': 3}) != (200,[59 chars]start': 1070, 'duration': 40, 'status': 'draft', 'version': 2})
+
+First differing element 1:
+{'id'[52 chars]'start': 1070, 'duration': 40, 'status': 'draft', 'version': 3}
+{'id'[52 chars]'start': 1070, 'duration': 40, 'status': 'draft', 'version': 2}
+
+  (200,
+   {'duration': 40,
+    'id': 101,
+    'stage': 'river',
+    'start': 1070,
+    'status': 'draft',
+    'title': 'Северный ветер',
+-   'version': 3})
+?              ^
+
++   'version': 2})
+?              ^
+ : R7: exact retry must return original receipt
+
+======================================================================
+FAIL: test_original_receipt_after_later_operation (__main__.ContractTests.test_original_receipt_after_later_operation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/rhythm_city_solution/tests_student.py", line 99, in test_original_receipt_after_later_operation
+    self.assertEqual(retry_k1, k1, "R7: K1 retry returns its original receipt")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (200,[59 chars]start': 1070, 'duration': 45, 'status': 'draft', 'version': 4}) != (200,[59 chars]start': 1070, 'duration': 40, 'status': 'draft', 'version': 2})
+
+First differing element 1:
+{'id'[52 chars]'start': 1070, 'duration': 45, 'status': 'draft', 'version': 4}
+{'id'[52 chars]'start': 1070, 'duration': 40, 'status': 'draft', 'version': 2}
+
+  (200,
+-  {'duration': 45,
+?                ^
+
++  {'duration': 40,
+?                ^
+
+    'id': 101,
+    'stage': 'river',
+    'start': 1070,
+    'status': 'draft',
+    'title': 'Северный ветер',
+-   'version': 4})
+?              ^
+
++   'version': 2})
+?              ^
+ : R7: K1 retry returns its original receipt
+
+======================================================================
+FAIL: test_rejection_preserves_all_state_and_key_is_available (__main__.ContractTests.test_rejection_preserves_all_state_and_key_is_available)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/rhythm_city_solution/tests_student.py", line 55, in test_rejection_preserves_all_state_and_key_is_available
+    self.assertEqual(request("GET", "/api/shows")[1], before_rows,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "R6: rejection must preserve every show and version")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'id[59 chars]': 1091, 'duration': 40, 'status': 'draft', 'v[249 chars]: 1}] != [{'id[59 chars]': 1080, 'duration': 40, 'status': 'draft', 'v[249 chars]: 1}]
+
+First differing element 0:
+{'id'[52 chars]'start': 1091, 'duration': 40, 'status': 'draft', 'version': 1}
+{'id'[52 chars]'start': 1080, 'duration': 40, 'status': 'draft', 'version': 1}
+
+  [{'duration': 40,
+    'id': 101,
+    'stage': 'river',
+-   'start': 1091,
+?              ^^
+
++   'start': 1080,
+?              ^^
+
+    'status': 'draft',
+    'title': 'Северный ветер',
+    'version': 1},
+   {'duration': 30,
+    'id': 102,
+    'stage': 'river',
+    'start': 1130,
+    'status': 'published',
+    'title': 'Медные птицы',
+    'version': 1},
+   {'duration': 30,
+    'id': 103,
+    'stage': 'park',
+    'start': 1080,
+    'status': 'draft',
+    'title': 'Тихий берег',
+    'version': 1}] : R6: rejection must preserve every show and version
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.086s
+
+FAILED (failures=3)
