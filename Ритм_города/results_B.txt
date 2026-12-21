@@ -1,0 +1,35 @@
+test_idempotent_exact_retry (__main__.ContractTests.test_idempotent_exact_retry) ... ok
+test_initial_fixture (__main__.ContractTests.test_initial_fixture) ... ok
+test_original_receipt_after_later_operation (__main__.ContractTests.test_original_receipt_after_later_operation) ... ok
+test_rejection_preserves_all_state_and_key_is_available (__main__.ContractTests.test_rejection_preserves_all_state_and_key_is_available) ... ok
+test_stale_version_rejected (__main__.ContractTests.test_stale_version_rejected) ... FAIL
+test_touching_intervals_is_allowed (__main__.ContractTests.test_touching_intervals_is_allowed) ... ok
+test_unknown (__main__.ContractTests.test_unknown) ... ok
+
+======================================================================
+FAIL: test_stale_version_rejected (__main__.ContractTests.test_stale_version_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/rhythm_city_solution/tests_student.py", line 76, in test_stale_version_rejected
+    self.assertEqual(stale, (412, {"code": "STALE_VERSION"}))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (200, {'id': 101, 'title': 'Северный ветер[84 chars]: 3}) != (412, {'code': 'STALE_VERSION'})
+
+First differing element 0:
+200
+412
+
++ (412, {'code': 'STALE_VERSION'})
+- (200,
+-  {'duration': 40,
+-   'id': 101,
+-   'stage': 'river',
+-   'start': 1070,
+-   'status': 'published',
+-   'title': 'Северный ветер',
+-   'version': 3})
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.049s
+
+FAILED (failures=1)
